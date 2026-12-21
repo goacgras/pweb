@@ -1,13 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-sans: 'Space Grotesk Variable', sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+    --color-neon-cyan: #22e5f0;
+    --color-neon-pink: #ff5d9b;
+    --color-neon-amber: #ffc46b;
+    --color-ink: #070a1a;
+    --color-panel: #0d1030;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -84,37 +92,37 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: #070a1a;
+    --foreground: #ece9ff;
+    --card: #0d1030;
+    --card-foreground: #ece9ff;
+    --popover: #0d1030;
+    --popover-foreground: #ece9ff;
+    --primary: #22e5f0;
+    --primary-foreground: #070a1a;
+    --secondary: #141842;
+    --secondary-foreground: #ece9ff;
+    --muted: #141842;
+    --muted-foreground: #a3a1c4;
+    --accent: #141842;
+    --accent-foreground: #ece9ff;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --border: rgb(34 229 240 / 14%);
+    --input: rgb(34 229 240 / 20%);
+    --ring: #22e5f0;
+    --chart-1: #22e5f0;
+    --chart-2: #ff5d9b;
+    --chart-3: #ffc46b;
+    --chart-4: #7c6bff;
+    --chart-5: #3b4a8c;
+    --sidebar: #0d1030;
+    --sidebar-foreground: #ece9ff;
+    --sidebar-primary: #22e5f0;
+    --sidebar-primary-foreground: #070a1a;
+    --sidebar-accent: #141842;
+    --sidebar-accent-foreground: #ece9ff;
+    --sidebar-border: rgb(34 229 240 / 14%);
+    --sidebar-ring: #22e5f0;
 }
 
 @layer base {
@@ -122,7 +130,15 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      linear-gradient(rgb(34 229 240 / 4%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(34 229 240 / 4%) 1px, transparent 1px);
+    background-size: 48px 48px;
+    }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
     }
   html {
     @apply font-sans;
