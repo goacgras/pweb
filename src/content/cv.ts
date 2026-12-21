@@ -8,8 +8,8 @@ export type Experience = {
 
 export type Project = {
   name: string
-  summary: string
-  location: string
+  summary?: string
+  country: string
   role: string
   stack: string[]
 }
@@ -31,12 +31,11 @@ const reactTeamStack = [
 export const cv = {
   name: 'Fachreza Ghifary',
   title: 'Software Engineer',
+  city: 'Jakarta',
   location: 'Jakarta, Indonesia',
   email: 'f_ghifary@hotmail.com',
   tagline:
     'I build web applications in TypeScript and React, and I lead front-end teams.',
-  summary:
-    'Software developer with 10+ years of experience in TypeScript, JavaScript, and SQL and NoSQL databases.',
   about:
     'I am a software engineer in Jakarta with more than ten years of experience. I work mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js and SQL and NoSQL databases behind it. At Mitrais I lead a team of front-end developers.',
   facts: [
@@ -61,7 +60,7 @@ export const cv = {
         'Build and maintain web applications and services for several projects with React and Next.js, working in Agile/Scrum.',
         'Lead a team of front-end developers.',
         'Write unit tests with React Testing Library and Jest.',
-        'Helped design and choose the technology for a re-engineering project.',
+        'Help design and select the technologies for a re-engineering project.',
         'Build a micro frontend architecture with Module Federation.',
       ],
     },
@@ -83,7 +82,7 @@ export const cv = {
       highlights: [
         'Managed a team of developers using Agile/Scrum.',
         'Led front-end, back-end and QA engineers.',
-        'Moved the product from a monolith to microservices.',
+        'Migrated from a monolith to a microservice architecture.',
       ],
     },
     {
@@ -94,7 +93,7 @@ export const cv = {
       highlights: [
         'Ran sales and marketing.',
         'Set up a consortium of tour operators.',
-        'Set up a business within the travel industry.',
+        'Created a business place within the travel industry.',
       ],
     },
     {
@@ -104,7 +103,7 @@ export const cv = {
       location: 'Turkey',
       highlights: [
         'Built an ERP and MRP system for a steel spiral pipe factory.',
-        'Maintained a desktop application.',
+        'Managed and maintained a desktop application.',
       ],
     },
     {
@@ -179,7 +178,7 @@ export const cv = {
     {
       name: 'Inmarsat',
       summary: 'Service and assurance',
-      location: 'UK',
+      country: 'UK',
       role: 'Lead frontend developer',
       stack: [
         'React',
@@ -198,7 +197,7 @@ export const cv = {
     {
       name: 'Moxiworks',
       summary: 'Brokerage Management Platform',
-      location: 'USA',
+      country: 'USA',
       role: 'Lead front-end developer',
       stack: [
         'Next.js',
@@ -224,42 +223,39 @@ export const cv = {
     {
       name: 'Olive CAC JP',
       summary: 'Scheduling System Application',
-      location: 'Japan',
+      country: 'Japan',
       role: 'Front-end developer',
       stack: reactTeamStack,
     },
     {
       name: 'Deliverent',
       summary: 'Rental Application Platform',
-      location: 'Indonesia',
+      country: 'Indonesia',
       role: 'Front-end developer',
       stack: reactTeamStack,
     },
     {
-      name: 'MRP for the Spiral Pipe Industry',
-      summary: 'Material requirements planning system',
-      location: 'Turkey',
+      name: 'MRP for Spiral Pipe Industry',
+      country: 'Turkey',
       role: 'Software Engineer and Software Architect',
       stack: ['Visual Basic', 'MS SQL Server'],
     },
     {
-      name: 'ERP for the Spiral Pipe Industry',
-      summary: 'Enterprise resource planning system',
-      location: 'Turkey',
+      name: 'ERP for Spiral Pipe Industry',
+      country: 'Turkey',
       role: 'Software Developer',
       stack: ['Visual Basic', 'MS SQL Server', 'ABAP', 'SAP'],
     },
     {
       name: 'Job Finder Web Application',
-      summary: 'Job-finder web application',
-      location: 'Turkey',
+      country: 'Turkey',
       role: 'Software Developer',
       stack: ['PHP', 'ColdFusion', 'HTML', 'MS SQL Server'],
     },
     {
       name: 'TTNET Vitamin',
       summary: 'SaaS for students',
-      location: 'Turkey',
+      country: 'Turkey',
       role: 'Software Specialist',
       stack: ['ASP.NET', 'C#', 'MS SQL Server'],
     },

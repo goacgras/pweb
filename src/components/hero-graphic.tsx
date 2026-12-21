@@ -1,8 +1,8 @@
 const stripes = [
-  { y: 82, h: 3 },
-  { y: 94, h: 4 },
-  { y: 107, h: 5 },
-  { y: 121, h: 6 },
+  { y: 94, h: 3 },
+  { y: 105, h: 4 },
+  { y: 116, h: 5 },
+  { y: 128, h: 6 },
 ]
 
 const spokes = [0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 400]
@@ -22,7 +22,7 @@ export function HeroGraphic() {
       <g clipPath="url(#sun-clip)">
         <circle cx="200" cy="140" r="100" fill="url(#sun)" />
         {stripes.map((s) => (
-          <rect key={s.y} x="90" y={s.y + 20} width="220" height={s.h} fill="#070a1a" />
+          <rect key={s.y} x="90" y={s.y} width="220" height={s.h} fill="#070a1a" />
         ))}
       </g>
       <line x1="10" y1="140" x2="390" y2="140" stroke="#22e5f0" strokeWidth="2" />

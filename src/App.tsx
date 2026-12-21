@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils'
 import { cv } from '@/content/cv'
 
 const linkedin = cv.links[0]
+const [firstName, ...rest] = cv.name.split(' ')
+const lastName = rest.join(' ')
 
 const nav = [
   { href: '#about', label: 'About' },
@@ -62,12 +64,12 @@ function Label({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <div className="mx-auto max-w-6xl px-6">
-      <header className="sticky top-0 z-10 flex items-center justify-between bg-background/80 py-5 backdrop-blur">
+      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-background/80 py-5 backdrop-blur">
         <a href="#top" className="flex items-center gap-2 text-sm font-bold">
           <span className="size-2.5 rounded-full bg-neon-pink shadow-[0_0_10px_var(--color-neon-pink)]" />
           {cv.name}
         </a>
-        <nav className="hidden gap-7 font-mono text-xs text-muted-foreground sm:flex">
+        <nav className="flex gap-4 font-mono text-xs text-muted-foreground sm:gap-7">
           {nav.map((n) => (
             <a key={n.href} href={n.href} className="transition-colors hover:text-neon-cyan">
               {n.label}
@@ -80,10 +82,10 @@ export default function App() {
         <section className="grid items-center gap-12 py-16 md:grid-cols-2">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-neon-cyan">
-              {cv.title} / {cv.location.split(',')[0]}
+              {cv.title} / {cv.city}
             </p>
             <h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-              Fachreza <span className="block text-neon-cyan">Ghifary</span>
+              {firstName} <span className="block text-neon-cyan">{lastName}</span>
             </h1>
             <p className="mt-8 max-w-md text-lg text-muted-foreground">{cv.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -180,12 +182,10 @@ export default function App() {
               <article key={p.name} className="overflow-hidden rounded-xl border border-border bg-card">
                 <div className={cn('h-28 border-b border-border', cardPatterns[i % cardPatterns.length])} />
                 <div className="p-6">
-                  <p className="font-mono text-[0.7rem] uppercase tracking-widest text-neon-cyan">
-                    Project {String(i + 1).padStart(2, '0')}
-                  </p>
+                  <Label>Project {String(i + 1).padStart(2, '0')}</Label>
                   <h3 className="mt-2 text-xl font-semibold">{p.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {p.summary}, {p.location}. {p.role}.
+                    {p.summary ? `${p.summary}, ` : ''}{p.country}. {p.role}.
                   </p>
                   <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
                     {p.stack.join(' · ')}
@@ -213,7 +213,7 @@ export default function App() {
 
       <footer className="flex justify-between border-t border-border py-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
         <span>© 2026 {cv.name}</span>
-        <span>{cv.location.split(',')[0]}</span>
+        <span>{cv.city}</span>
       </footer>
     </div>
   )
