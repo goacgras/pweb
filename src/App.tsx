@@ -1,220 +1,253 @@
-import { buttonVariants } from '@/components/ui/button'
-import { HeroGraphic } from '@/components/hero-graphic'
-import { cn } from '@/lib/utils'
-import { cv } from '@/content/cv'
+import { ArrowDown, ArrowUpRight, Braces, Menu, X } from 'lucide-react'
+import { useState } from 'react'
+import { cv, type Heading } from '@/content/cv'
 
 const linkedin = cv.links[0]
-const [firstName, ...rest] = cv.name.split(' ')
-const lastName = rest.join(' ')
+const [monoFirst, monoSecond] = cv.monogram
+const pad = (n: number) => String(n).padStart(2, '0')
 
 const nav = [
   { href: '#about', label: 'About' },
+  { href: '#expertise', label: 'Expertise' },
   { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
 ]
 
-const cardPatterns = [
-  'bg-[linear-gradient(rgb(34_229_240/25%)_1px,transparent_1px),linear-gradient(90deg,rgb(34_229_240/25%)_1px,transparent_1px)] bg-[size:24px_24px] bg-neon-pink/20',
-  'bg-[radial-gradient(rgb(34_229_240/60%)_1.5px,transparent_1.5px)] bg-[size:20px_20px] bg-neon-amber/10',
-  'bg-[repeating-linear-gradient(0deg,rgb(255_93_155/50%)_0_1px,transparent_1px_10px)] bg-neon-cyan/10',
+const expertiseMarks = [
+  { className: 'mark-cyan', icon: <Braces /> },
+  { className: 'mark-pink', icon: '↗' },
+  { className: 'mark-lime', icon: '✳' },
 ]
 
-const neonButton = cn(
-  buttonVariants({ size: 'lg' }),
-  'h-10 px-5 shadow-[0_0_20px] shadow-neon-cyan/40',
-)
-const ghostButton = cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-10 px-5')
+const allSkills = cv.skills.flatMap((group) => group.items)
 
-function Eyebrow({ index, label }: { index: string; label: string }) {
+function Wordmark() {
   return (
-    <p className="font-mono text-xs uppercase tracking-widest text-neon-pink">
-      {index} / {label}
-    </p>
+    <a className="wordmark" href="#home" aria-label={`${cv.name} home`}>
+      {monoFirst}<span>{monoSecond}</span><i>.</i>
+    </a>
   )
 }
 
-function Section({
-  id,
-  index,
-  label,
-  title,
-  children,
-}: {
-  id: string
-  index: string
-  label: string
-  title: string
-  children: React.ReactNode
-}) {
+function Kicker({ index, label }: { index: number; label: string }) {
   return (
-    <section id={id} className="scroll-mt-16 border-t border-border py-20">
-      <Eyebrow index={index} label={label} />
-      <h2 className="mt-3 mb-10 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+    <div className="section-kicker">
+      <span>{pad(index)} / {label}</span>
+      <span className="kicker-line" />
+    </div>
+  )
+}
+
+function Title({ heading }: { heading: Heading }) {
+  return (
+    <h2>
+      {heading.lead}<br /><span>{heading.accent}</span>{heading.tail}
+    </h2>
+  )
+}
+
+function ExternalLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  return (
+    <a className={className} href={href} target="_blank" rel="noreferrer">
       {children}
-    </section>
+    </a>
   )
-}
-
-function Label({ children }: { children: React.ReactNode }) {
-  return <p className="font-mono text-[0.7rem] uppercase tracking-widest text-neon-cyan">{children}</p>
 }
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
+
   return (
-    <div className="mx-auto max-w-6xl px-6">
-      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-background/80 py-5 backdrop-blur">
-        <a href="#top" className="flex items-center gap-2 text-sm font-bold">
-          <span className="size-2.5 rounded-full bg-neon-pink shadow-[0_0_10px_var(--color-neon-pink)]" />
-          {cv.name}
-        </a>
-        <nav className="flex gap-4 font-mono text-xs text-muted-foreground sm:gap-7">
+    <main className="portfolio-shell">
+      <div className="topline" aria-hidden="true">
+        <span>{cv.monogram} / {cv.siteLabel}</span>
+        <span>{cv.location} · {cv.timezone}</span>
+      </div>
+
+      <header className="site-header">
+        <Wordmark />
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+        <nav id="main-nav" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="transition-colors hover:text-neon-cyan">
-              {n.label}
-            </a>
+            <a key={n.href} href={n.href} onClick={closeMenu}>{n.label}</a>
           ))}
+          <a href="#contact" className="nav-contact" onClick={closeMenu}>
+            Let&apos;s talk <ArrowUpRight size={14} />
+          </a>
         </nav>
       </header>
 
-      <main id="top">
-        <section className="grid items-center gap-12 py-16 md:grid-cols-2">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-neon-cyan">
-              {cv.title} / {cv.city}
-            </p>
-            <h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-              {firstName} <span className="block text-neon-cyan">{lastName}</span>
-            </h1>
-            <p className="mt-8 max-w-md text-lg text-muted-foreground">{cv.tagline}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#contact" className={neonButton}>Get in touch</a>
-              <a href={linkedin.href} target="_blank" rel="noreferrer" className={ghostButton}>
-                View {linkedin.label}
-              </a>
+      <section className="hero" id="home">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> {cv.eyebrow}</p>
+          <h1>
+            {cv.headline.lead}<br />
+            {cv.headline.middle} <span className="outline-word">{cv.headline.outline}</span><span className="period">.</span>
+          </h1>
+          <p className="hero-intro">I&apos;m <strong>{cv.name}</strong>. {cv.tagline}</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#experience">See my experience <ArrowDown size={16} /></a>
+            <ExternalLink className="text-link" href={linkedin.href}>
+              {linkedin.label} <ArrowUpRight size={15} />
+            </ExternalLink>
+          </div>
+        </div>
+        <div className="hero-art" role="img" aria-label="Retro computer illustration">
+          <div className="art-label art-label-top">{cv.heroArt.label} <span>{cv.heroArt.labelAccent}</span></div>
+          <div className="sun-disc"><div className="sun-lines" /></div>
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="terminal-card">
+            <div className="terminal-bar"><span /><span /><span /><b>{cv.heroArt.terminalTitle}</b></div>
+            <div className="terminal-content">
+              <Braces size={27} />
+              <p>{cv.heroArt.terminalLine}<br /><em>{cv.heroArt.terminalAccent}</em></p>
+              <span className="cursor">_</span>
             </div>
           </div>
-          <HeroGraphic />
-        </section>
+          <span className="art-caption">{cv.heroArt.caption}</span>
+          <span className="art-index">01—05</span>
+        </div>
+        <a className="scroll-cue" href="#about"><span>SCROLL DOWN</span><ArrowDown size={14} /></a>
+      </section>
 
-        <Section id="about" index="01" label="About" title="Who I am and what I do">
-          <div className="grid gap-10 md:grid-cols-2">
-            <p className="max-w-prose text-lg leading-relaxed">{cv.about}</p>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
+      <section className="about section-block" id="about">
+        <Kicker index={1} label="About" />
+        <div className="about-content">
+          <Title heading={cv.aboutHeading} />
+          <div className="about-body">
+            {cv.about.map((p) => <p key={p}>{p}</p>)}
+            <dl className="facts">
               {cv.facts.map((f) => (
-                <div key={f.label} className="border-t border-neon-cyan/30 pt-3">
-                  <dt><Label>{f.label}</Label></dt>
-                  <dd className="mt-1 text-sm font-medium">{f.value}</dd>
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
-        </Section>
+        </div>
+      </section>
 
-        <Section id="experience" index="02" label="Experience" title="Where I have worked">
-          <ol>
-            {cv.experience.map((e) => (
-              <li
-                key={`${e.company}-${e.period}`}
-                className="grid gap-2 border-b border-border py-6 first:pt-0 md:grid-cols-[14rem_1fr] md:gap-8"
-              >
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-widest text-neon-cyan">{e.period}</p>
-                  {e.location && <p className="mt-1 font-mono text-xs text-muted-foreground">{e.location}</p>}
-                </div>
-                <div>
-                  <h3 className="text-lg">
-                    <strong className="font-semibold">{e.role}</strong>{' '}
-                    <span className="text-muted-foreground">at {e.company}</span>
-                  </h3>
-                  <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                    {e.highlights.map((h) => <li key={h}>{h}</li>)}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Section>
+      <section className="expertise section-block" id="expertise">
+        <Kicker index={2} label="Expertise" />
+        <div className="expertise-heading">
+          <Title heading={cv.expertiseHeading} />
+          <p>{cv.expertiseBlurb}</p>
+        </div>
+        <div className="expertise-grid">
+          {cv.expertise.map((item, i) => {
+            const mark = expertiseMarks[i % expertiseMarks.length]
+            return (
+              <article key={item.name} className="expertise-card">
+                <span className="card-index">{String.fromCharCode(65 + i)} / {pad(i + 1)}</span>
+                <div className={`card-mark ${mark.className}`} aria-hidden="true">{mark.icon}</div>
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+                <div className="mini-tags">{item.tags.map((t) => <span key={t}>{t}</span>)}</div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
 
-        <Section id="skills" index="03" label="Skills" title="What I bring">
-          <div className="grid gap-10 md:grid-cols-3">
-            {cv.skills.map((group) => (
-              <div key={group.category}>
-                <Label>{group.category}</Label>
-                <ul className="mt-3">
-                  {group.items.map((item) => (
-                    <li key={item} className="border-b border-border py-2.5 text-sm">{item}</li>
-                  ))}
+      <section className="experience section-block" id="experience">
+        <Kicker index={3} label="Experience" />
+        <div className="experience-layout">
+          <Title heading={cv.experienceHeading} />
+          <div className="timeline">
+            {cv.experience.map((e, i) => (
+              <article key={`${e.company}-${e.period}`} className="timeline-item">
+                <span className={i === 0 ? 'timeline-dot' : 'timeline-dot muted-dot'} />
+                <div className="timeline-meta">{e.period}{e.location && <span>{e.location}</span>}</div>
+                <h3>{e.role}</h3>
+                <p className="company">{e.company}</p>
+                <ul className="highlights">
+                  {e.highlights.map((h) => <li key={h}>{h}</li>)}
                 </ul>
-              </div>
-            ))}
-          </div>
-          <div className="mt-14 grid gap-10 md:grid-cols-2">
-            <div>
-              <Label>Education</Label>
-              <ul className="mt-3">
-                {cv.education.map((e) => (
-                  <li key={e.school} className="border-b border-border py-2.5 text-sm">
-                    <strong className="font-semibold">{e.school}</strong>
-                    <span className="block text-muted-foreground">{e.degree}, {e.period}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <Label>Certifications</Label>
-              <ul className="mt-3">
-                {cv.certifications.map((c) => (
-                  <li key={c.name} className="border-b border-border py-2.5 text-sm">
-                    {c.name}
-                    <span className="block font-mono text-xs text-muted-foreground">{c.issuer}, {c.date}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Section>
-
-        <Section id="projects" index="04" label="Projects" title="Things I am proud of">
-          <div className="grid gap-6 md:grid-cols-2">
-            {cv.projects.map((p, i) => (
-              <article key={p.name} className="overflow-hidden rounded-xl border border-border bg-card">
-                <div className={cn('h-28 border-b border-border', cardPatterns[i % cardPatterns.length])} />
-                <div className="p-6">
-                  <Label>Project {String(i + 1).padStart(2, '0')}</Label>
-                  <h3 className="mt-2 text-xl font-semibold">{p.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {p.summary ? `${p.summary}, ` : ''}{p.country}. {p.role}.
-                  </p>
-                  <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
-                    {p.stack.join(' · ')}
-                  </p>
-                </div>
               </article>
             ))}
+            {cv.education.map((ed) => (
+              <article key={ed.school} className="timeline-item">
+                <span className="timeline-dot muted-dot" />
+                <div className="timeline-meta">Education <span>{ed.period}</span></div>
+                <h3>{ed.degree}</h3>
+                <p className="company">{ed.school}</p>
+              </article>
+            ))}
+            <article className="timeline-item last-item">
+              <span className="timeline-dot muted-dot" />
+              <div className="timeline-meta">Certifications</div>
+              <ul className="cert-list">
+                {cv.certifications.map((c) => (
+                  <li key={c.credentialUrl}>
+                    <span className="cert-name">{c.name}</span>
+                    <span className="cert-meta">{c.issuer} · {c.date}</span>
+                    <ExternalLink className="cert-link" href={c.credentialUrl}>
+                      Show credential <ArrowUpRight size={13} />
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </article>
           </div>
-        </Section>
+        </div>
+      </section>
 
-        <section id="contact" className="scroll-mt-16 border-t border-border py-20">
-          <Eyebrow index="05" label="Contact" />
-          <h2 className="mt-3 text-5xl font-bold leading-tight tracking-tight sm:text-6xl">
-            Let us build <span className="block text-neon-cyan">something together.</span>
-          </h2>
-          <p className="mt-6 text-muted-foreground">Get in touch on LinkedIn or by email.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={linkedin.href} target="_blank" rel="noreferrer" className={neonButton}>
-              Connect on {linkedin.label}
+      <section className="toolbox" aria-label={cv.skillsLabel}>
+        <div className="toolbox-label">{cv.skillsLabel}</div>
+        <div className="skill-list">{allSkills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+      </section>
+
+      <section className="projects section-block" id="projects">
+        <Kicker index={4} label="Projects" />
+        <div className="expertise-heading">
+          <Title heading={cv.projectsHeading} />
+        </div>
+        <div className="expertise-grid projects-grid">
+          {cv.projects.map((p, i) => (
+            <article key={p.name} className="expertise-card project-card">
+              <span className="card-index">P / {pad(i + 1)} · {p.country}</span>
+              <h3>{p.name}</h3>
+              {p.summary && <p className="project-summary">{p.summary}</p>}
+              <p className="project-role">{p.role}</p>
+              <div className="mini-tags">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className="contact section-block" id="contact">
+        <Kicker index={5} label="Contact" />
+        <div className="contact-main">
+          <p className="eyebrow">{cv.contactEyebrow}</p>
+          <Title heading={cv.contactHeading} />
+          <div className="contact-actions">
+            <ExternalLink className="contact-button" href={linkedin.href}>
+              Message me on {linkedin.label} <ArrowUpRight size={17} />
+            </ExternalLink>
+            <a className="text-link" href={`mailto:${cv.email}`}>{cv.email}</a>
+            <a className="text-link" href={cv.resume} download>
+              Download CV (PDF) <ArrowDown size={15} />
             </a>
-            <a href={`mailto:${cv.email}`} className={cn(ghostButton, 'font-mono')}>{cv.email}</a>
           </div>
-        </section>
-      </main>
-
-      <footer className="flex justify-between border-t border-border py-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-        <span>© 2026 {cv.name}</span>
-        <span>{cv.city}</span>
+        </div>
+        <div className="footer-bottom">
+          <Wordmark />
+          <span>© 2026 {cv.name} · {cv.city}</span>
+          <a href="#home">BACK TO TOP ↑</a>
+        </div>
       </footer>
-    </div>
+    </main>
   )
 }
