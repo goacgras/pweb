@@ -14,12 +14,26 @@ export type Project = {
   stack: string[]
 }
 
+export type Expertise = {
+  name: string
+  description: string
+  tags: string[]
+  /** Accent colour of the card's icon. */
+  mark: 'cyan' | 'pink' | 'lime'
+}
+
 export type Certification = {
   name: string
   issuer: string
   date: string
-  credentialUrl: string
+  verifyUrl: string
 }
+
+/** Section anchor id and its label in the nav and section kicker. Order sets the section numbers. */
+export type Section = { id: string; label: string }
+
+/** Text that may contain **bold** spans. */
+export type RichText = string
 
 /** A display headline: `lead`, a line break, then `accent` in the highlight colour, then an optional `tail`. */
 export type Heading = {
@@ -50,12 +64,32 @@ export const cv = {
   location: 'Jakarta, Indonesia',
   timezone: 'UTC+7',
   email: 'f_ghifary@hotmail.com',
-  resume: '/Resume-Fachreza-Ghifary.pdf',
+  cvPdf: '/Resume-Fachreza-Ghifary.pdf',
   siteLabel: 'Personal website',
   eyebrow: 'Software Engineer · Front-end lead',
   headline: { lead: 'Building', middle: 'for the', outline: 'web' },
   tagline:
     'I build web applications in TypeScript and React, and I lead front-end teams.',
+  heroIntro:
+    "I'm **Fachreza Ghifary**. I build web applications in TypeScript and React, and I lead front-end teams." satisfies RichText,
+  sections: [
+    { id: 'about', label: 'About' },
+    { id: 'expertise', label: 'Expertise' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'contact', label: 'Contact' },
+  ] satisfies Section[],
+  ui: {
+    navContact: "Let's talk",
+    heroCta: 'See my experience',
+    scrollCue: 'Scroll down',
+    education: 'Education',
+    certifications: 'Certifications',
+    showCredential: 'Show credential',
+    contactCta: 'Message me on LinkedIn',
+    downloadCv: 'Download CV (PDF)',
+    backToTop: 'Back to top ↑',
+  },
   heroArt: {
     label: 'Fig. 01',
     labelAccent: 'Front end',
@@ -63,12 +97,13 @@ export const cv = {
     terminalLine: 'Make it work.',
     terminalAccent: 'Make it right.',
     caption: 'Writing software since 2010',
+    alt: 'Retro computer illustration',
   },
   aboutHeading: { lead: 'Building software', accent: 'with a team.' } satisfies Heading,
   about: [
     "I'm a software engineer in Jakarta with more than 15 years of experience. I work mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it.",
-    "I'm an Analyst Programmer at Mitrais, where I lead a team of front-end developers.",
-  ],
+    "I'm an Analyst Programmer at **Mitrais**, where I lead a team of front-end developers.",
+  ] satisfies RichText[],
   expertiseHeading: { lead: 'What I', accent: 'work on.' } satisfies Heading,
   expertiseBlurb: 'Front-end architecture, micro frontends and the teams that build them.',
   expertise: [
@@ -77,20 +112,23 @@ export const cv = {
       description:
         'I plan how large React and Next.js apps fit together and help choose the technology for re-engineering projects.',
       tags: ['React', 'Next.js', 'TypeScript'],
+      mark: 'cyan',
     },
     {
       name: 'Micro frontends',
       description:
         'I split large front ends into parts with Module Federation so teams can release them separately.',
       tags: ['Module Federation', 'Webpack'],
+      mark: 'pink',
     },
     {
       name: 'Team leadership',
       description:
         'I lead front-end developers at Mitrais and ran the engineering team as CTO at Deliverent.',
       tags: ['Agile/Scrum', 'Architecture decisions'],
+      mark: 'lime',
     },
-  ],
+  ] satisfies Expertise[],
   experienceHeading: { lead: "Where I've", accent: 'worked.' } satisfies Heading,
   skillsLabel: 'Skills',
   projectsHeading: { lead: "Projects I've", accent: 'worked on.' } satisfies Heading,
@@ -231,43 +269,43 @@ export const cv = {
       name: 'Generative AI for NodeJs: OpenAI, LangChain – TypeScript',
       issuer: 'Udemy',
       date: 'Aug 2024',
-      credentialUrl: 'https://www.udemy.com/certificate/UC-1927bd97-a476-4a53-a67e-e3d4f3483a82/',
+      verifyUrl: 'https://www.udemy.com/certificate/UC-1927bd97-a476-4a53-a67e-e3d4f3483a82/',
     },
     {
       name: 'Go – The Complete Guide',
       issuer: 'Udemy',
       date: 'Mar 2024',
-      credentialUrl: 'https://www.udemy.com/certificate/UC-7bd6a74d-f6c3-41f0-beef-3fd8ab27c4ca/',
+      verifyUrl: 'https://www.udemy.com/certificate/UC-7bd6a74d-f6c3-41f0-beef-3fd8ab27c4ca/',
     },
     {
       name: 'Next JS & React Js The Complete Guide',
       issuer: 'Udemy',
       date: 'Nov 2023',
-      credentialUrl: 'https://www.udemy.com/certificate/UC-c2519e05-f197-43a5-bcd0-82a743ec09fb/',
+      verifyUrl: 'https://www.udemy.com/certificate/UC-c2519e05-f197-43a5-bcd0-82a743ec09fb/',
     },
     {
       name: 'Microservice with Node JS and React',
       issuer: 'Udemy',
       date: 'May 2021',
-      credentialUrl: 'https://www.udemy.com/certificate/UC-5a3ba7ad-a04a-4050-86b3-5501603c002a/',
+      verifyUrl: 'https://www.udemy.com/certificate/UC-5a3ba7ad-a04a-4050-86b3-5501603c002a/',
     },
     {
       name: 'Algorithm & Data Structures',
       issuer: 'Udemy',
       date: 'Apr 2021',
-      credentialUrl: 'https://www.udemy.com/certificate/UC-0dd6382f-dbe7-4b2f-b31b-687953f0f930/',
+      verifyUrl: 'https://www.udemy.com/certificate/UC-0dd6382f-dbe7-4b2f-b31b-687953f0f930/',
     },
     {
       name: 'React – The Complete Guide',
       issuer: 'Udemy',
       date: 'Sep 2020',
-      credentialUrl: 'https://www.udemy.com/certificate/UC-d6c60f1b-dff5-488f-928f-0bf8ae606582/',
+      verifyUrl: 'https://www.udemy.com/certificate/UC-d6c60f1b-dff5-488f-928f-0bf8ae606582/',
     },
     {
       name: 'The Web Developer Bootcamp',
       issuer: 'Udemy',
       date: 'Jun 2020',
-      credentialUrl: 'https://www.udemy.com/certificate/UC-631fdc95-f996-4f3a-a297-9e875f45a3ce/',
+      verifyUrl: 'https://www.udemy.com/certificate/UC-631fdc95-f996-4f3a-a297-9e875f45a3ce/',
     },
   ] satisfies Certification[],
   projects: [
