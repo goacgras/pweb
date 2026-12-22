@@ -1,3 +1,7 @@
+## CV PDF
+
+The downloadable CV is generated from [src/content/cv.ts](src/content/cv.ts). After editing it, run `pnpm cv:pdf` and commit the updated PDF in `public/`. This needs Google Chrome (set `CHROME_PATH` if `google-chrome` is not on your PATH). Pass a path, such as `pnpm cv:pdf draft.pdf`, to review a draft first.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

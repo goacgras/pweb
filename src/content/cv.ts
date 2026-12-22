@@ -4,6 +4,8 @@ export type Experience = {
   period: string
   location?: string
   highlights: string[]
+  /** The CV PDF shows this role as a single line without highlights. */
+  brief?: boolean
 }
 
 export type Project = {
@@ -56,6 +58,8 @@ const reactTeamStack = [
   'SonarQube',
 ]
 
+const languages = ['Bahasa Indonesia', 'English', 'Turkish']
+
 export const cv = {
   name: 'Fachreza Ghifary',
   monogram: 'FZ',
@@ -64,7 +68,14 @@ export const cv = {
   location: 'Jakarta, Indonesia',
   timezone: 'UTC+7',
   email: 'f_ghifary@hotmail.com',
+  /** Printed on the CV PDF only, not shown on the web page. */
+  phone: '+62 812 8981 6574',
+  photo: '/mine-photo.jpg',
   cvPdf: '/Resume-Fachreza-Ghifary.pdf',
+  /** The CV PDF's opening paragraph: `about` rewritten without "I". */
+  profile:
+    'Software engineer with more than 15 years of experience, working mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it. Currently an Analyst Programmer at Mitrais, leading a team of front-end developers.',
+  languages,
   siteLabel: 'Personal website',
   eyebrow: 'Software Engineer · Front-end lead',
   headline: { lead: 'Building', middle: 'for the', outline: 'web' },
@@ -141,7 +152,7 @@ export const cv = {
       label: 'Focus',
       value: 'Front-end engineering and team leadership, with full-stack experience in React and Node.js',
     },
-    { label: 'Languages', value: 'Bahasa Indonesia, English, Turkish' },
+    { label: 'Languages', value: languages.join(', ') },
   ],
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fachrezaghifary/' },
@@ -186,6 +197,7 @@ export const cv = {
       company: 'Self-employed',
       period: 'Jun 2014 – Nov 2021',
       location: 'Jakarta, Indonesia',
+      brief: true,
       highlights: [
         'Ran sales and marketing.',
         'Set up a consortium of tour operators.',
@@ -365,7 +377,7 @@ export const cv = {
       name: 'Deliverent',
       summary: 'Rental Application Platform',
       country: 'Indonesia',
-      role: 'Front-end developer',
+      role: 'Chief Technology Officer',
       stack: reactTeamStack,
     },
     {
