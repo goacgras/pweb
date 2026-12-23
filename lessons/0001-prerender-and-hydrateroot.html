@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: Prerender and hydrateRoot</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+
+<h1>Why your page shows up before the JavaScript does</h1>
+<p class="kicker">Lesson 1 &middot; about 10 minutes &middot; <a href="../reference/glossary.html">glossary</a></p>
+
+<p class="mission">Mission: understand how pweb works well enough to change it with confidence. See <a href="../MISSION.md">MISSION.md</a>.</p>
+
+<h2>The robot on the shelf</h2>
+
+<div class="analogy">
+<p>Picture a toy robot sitting on a shelf. It was built at the factory, painted, and put on display. It <em>looks</em> finished. But press its button and nothing happens, because nobody put batteries in.</p>
+<p>That robot is the <strong>HTML</strong> your build makes. Your page looks done, but the menu button can't open anything yet.</p>
+<p>Now there are two ways to get a robot that works:</p>
+<ul>
+  <li><code>createRoot</code>: sweep the shelf clean and build a brand-new robot from parts. The shelf is empty until you finish.</li>
+  <li><code>hydrateRoot</code>: leave the robot where it is, open its back, and snap in batteries and wires. Each button gets connected to the right wire.</li>
+</ul>
+<p>"Hydrate" works like adding water to dried noodles. The noodles already have their shape. The water makes them ready.</p>
+<p><strong>One rule:</strong> the robot has to match the instructions. If the instructions say two arms and the robot has three, wires end up on the wrong parts.</p>
+</div>
+
+<h2>Where the robot gets built: <code>pnpm build</code></h2>
+
+<p>The <code>build</code> script in <a href="../package.json">package.json</a> runs four steps in a row:</p>
+
+<ol class="pipeline">
+  <li><code>tsc -b</code> checks your TypeScript for mistakes.
+    <span class="out">Output: nothing, it only passes or fails.</span></li>
+  <li><code>vite build</code> bundles the site for browsers.
+    <span class="out">Output: <code>dist/index.html</code> with an <em>empty</em> <code>&lt;div id="root"&gt;&lt;/div&gt;</code>, plus the JS and CSS files.</span></li>
+  <li><code>vite build --ssr src/entry-server.tsx</code> bundles a second copy that Node can run.
+    <span class="out">Output: <code>dist-server/entry-server.js</code>, which exports <code>render()</code>.</span></li>
+  <li><code>node scripts/prerender.ts</code> fills in the empty shelf.
+    <span class="out">Output: <code>dist/index.html</code> now has your whole page inside the root. <code>dist-server</code> is deleted.</span></li>
+</ol>
+
+<p>Step 3's <code>render()</code> lives in <a href="../src/entry-server.tsx">entry-server.tsx</a>. It is one line, and it builds the "robot as HTML text" without a browser:</p>
+
+<pre><code>export const render = () => renderToString(&lt;App /&gt;)</code></pre>
+
+<p><code>renderToString</code> turns your components into a string of HTML. The React docs say this is the <em>initial non-interactive</em> output and that you call <code>hydrateRoot</code> on the client to make it interactive (<a href="https://react.dev/reference/react-dom/server/renderToString">renderToString</a>).</p>
+
+<p>Step 4 is <a href="../scripts/prerender.ts">prerender.ts</a>. Read its middle lines like a recipe:</p>
+
+<pre><code>const { render } = await import(pathToFileURL(serverEntry).href)   <span class="sidenote">// load step 3's file</span>
+const html = await readFile(htmlPath, 'utf8')                       <span class="sidenote">// read dist/index.html</span>
+await writeFile(htmlPath, html.replace(
+  '&lt;div id="root"&gt;&lt;/div&gt;',
+  `&lt;div id="root"&gt;${render()}&lt;/div&gt;`))                         <span class="sidenote">// put the page inside the empty div</span>
+await rm(path.join(root, 'dist-server'), { recursive: true })       <span class="sidenote">// throw away the helper</span></code></pre>
+
+<p>Why do this? Your <a href="../docs/adr/0001-vite-react-prerendered-spa.md">ADR 0001</a> says the site lives on S3 with no server, and needs SEO and link previews. Search engines and link previews read the HTML directly, so the content has to already be there.</p>
+
+<h2>Where the batteries go in: <code>main.tsx</code></h2>
+
+<p>The browser downloads <code>index.html</code> and paints it right away. You can read the page. Then the JavaScript arrives and runs <a href="../src/main.tsx">main.tsx</a>:</p>
+
+<pre><code>const root = document.getElementById('root')!
+const app = (&lt;StrictMode&gt;&lt;App /&gt;&lt;/StrictMode&gt;)
+
+<span class="hl">if (root.hasChildNodes()) hydrateRoot(root, app)</span>
+<span class="hl">else createRoot(root).render(app)</span></code></pre>
+
+<p><code>hasChildNodes()</code> asks "is there already something inside the root?" That gives two worlds:</p>
+
+<table>
+  <tr><th>Where</th><th>Is the root empty?</th><th>What runs</th></tr>
+  <tr><td>The built site (after prerender)</td><td>No, the page is in there</td><td><code>hydrateRoot</code>: keep the robot, add batteries</td></tr>
+  <tr><td><code>pnpm dev</code> (Vite dev server)</td><td>Yes, prerender never ran</td><td><code>createRoot</code>: build from scratch</td></tr>
+</table>
+
+<p>In your app, <code>hydrateRoot</code> is what connects the hamburger button's <code>onClick</code> in <a href="../src/App.tsx">App.tsx</a> to <code>setMenuOpen</code>. Before hydration, that button is just a picture of a button.</p>
+
+<h2>The matching rule, in grown-up words</h2>
+
+<p>The React docs say the tree you pass to <code>hydrateRoot</code> must produce <strong>the same output</strong> as it did on the server, and that mismatches should be treated as bugs. In the worst case, event handlers get attached to the wrong elements. Common causes:</p>
+<ul>
+  <li>extra whitespace or newlines around the HTML inside the root,</li>
+  <li><code>typeof window !== 'undefined'</code> checks in rendering logic,</li>
+  <li>browser-only APIs like <code>window.matchMedia</code> while rendering,</li>
+  <li>different data on the server and the client.</li>
+</ul>
+<p class="sidenote">Source: <a href="https://react.dev/reference/react-dom/client/hydrateRoot">React docs, hydrateRoot</a>. Notice the first cause: prerender.ts writes <code>&lt;div id="root"&gt;${render()}&lt;/div&gt;</code> with no spaces or newlines. That keeps this cause away.</p>
+
+<p><strong>For you, later:</strong> if you ever add something like <code>new Date()</code> or <code>window.innerWidth</code> directly into <code>App.tsx</code>'s output, the server's answer and the browser's answer can differ. That is how a mismatch is born.</p>
+
+<h2>Check yourself</h2>
+<p class="sidenote">Answer from memory first. Feedback is instant.</p>
+
+<div class="quiz">
+  <div class="q" data-correct="b">
+    <p class="prompt">1. Which step actually makes the HTML that ends up inside <code>&lt;div id="root"&gt;</code>?</p>
+    <button data-k="a">The TypeScript compiler step</button>
+    <button data-k="b">The prerender render() call</button>
+    <button data-k="c">The browser's loaded bundle</button>
+    <button data-k="d">The editor's lint checker</button>
+    <p class="why"><code>prerender.ts</code> calls <code>render()</code> from the server bundle, which runs <code>renderToString</code>, then writes the result into <code>dist/index.html</code>. This all happens at build time, on your machine or CI.</p>
+  </div>
+
+  <div class="q" data-correct="d">
+    <p class="prompt">2. A visitor opens the live site. Which call does <code>main.tsx</code> make?</p>
+    <button data-k="a">createRoot, to rebuild everything</button>
+    <button data-k="b">renderToString, to write HTML</button>
+    <button data-k="c">Neither, the page freezes</button>
+    <button data-k="d">hydrateRoot, to attach behavior</button>
+    <p class="why">The built <code>index.html</code> already has content in the root, so <code>hasChildNodes()</code> is true and React hydrates what's there instead of throwing it away.</p>
+  </div>
+
+  <div class="q" data-correct="a">
+    <p class="prompt">3. Why must the client's output match the server's HTML?</p>
+    <button data-k="a">React attaches handlers to existing elements</button>
+    <button data-k="b">Browsers reject pages that differ</button>
+    <button data-k="c">Vite checks both files match</button>
+    <button data-k="d">CSS fails unless they match</button>
+    <p class="why">Hydration reuses the HTML that's already there and wires logic onto it. If the shapes differ, React may patch things wrongly or attach handlers to the wrong elements.</p>
+  </div>
+
+  <div class="q" data-correct="c">
+    <p class="prompt">4. You run <code>pnpm dev</code>. The root is empty. Which branch runs?</p>
+    <button data-k="a">hydrateRoot, since React is installed</button>
+    <button data-k="b">Neither, because dev skips main.tsx</button>
+    <button data-k="c">createRoot, because the root's empty</button>
+    <button data-k="d">Both, one after the other</button>
+    <p class="why">Prerender is only part of <code>pnpm build</code>. The dev server serves the raw <code>index.html</code> with an empty root, so <code>main.tsx</code> takes the <code>createRoot</code> branch.</p>
+  </div>
+
+  <p class="score"></p>
+</div>
+
+<footer class="lesson-foot">
+  <p><strong>Read next (primary source):</strong> <a href="https://react.dev/reference/react-dom/client/hydrateRoot">React docs: hydrateRoot</a>. Start at "Hydrating server-rendered HTML".</p>
+  <p><strong>Keep this:</strong> <a href="../reference/glossary.html">glossary</a>.</p>
+  <p><strong>Stuck on anything?</strong> Ask your teacher (the agent in your terminal). Questions like "show me a real hydration mismatch" or "what happens if I delete the prerender step?" are exactly what it's for.</p>
+</footer>
+
+</main>
+<script src="../assets/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary: how pweb works</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+
+<h1>Glossary</h1>
+<p class="kicker">Quick reference. Terms are used the same way in every lesson. Added in <a href="../lessons/0001-prerender-and-hydrateroot.html">lesson 1</a>.</p>
+
+<table>
+  <tr><th>Term</th><th>Plain meaning</th><th>In pweb</th></tr>
+  <tr><td><strong>Prerender</strong></td><td>Making the page's HTML ahead of time, at build, instead of in the visitor's browser.</td><td><code>scripts/prerender.ts</code></td></tr>
+  <tr><td><strong>renderToString</strong></td><td>Turns React components into one string of HTML. The result can't react to clicks.</td><td><code>src/entry-server.tsx</code></td></tr>
+  <tr><td><strong>Root (container)</strong></td><td>The one <code>&lt;div id="root"&gt;</code> that React owns.</td><td><code>index.html</code></td></tr>
+  <tr><td><strong>createRoot</strong></td><td>React builds the page from scratch inside an empty root.</td><td>Runs in <code>pnpm dev</code></td></tr>
+  <tr><td><strong>hydrateRoot</strong></td><td>React reuses HTML already in the root and attaches logic (clicks, state) to it.</td><td>Runs on the built site</td></tr>
+  <tr><td><strong>Hydration</strong></td><td>The act of turning static server HTML into a working app.</td><td><code>src/main.tsx</code></td></tr>
+  <tr><td><strong>Hydration mismatch</strong></td><td>Browser render differs from the server HTML. Treat as a bug.</td><td>Watch for <code>Date</code>, <code>window</code>, random values in <code>App.tsx</code></td></tr>
+  <tr><td><strong>SSR build</strong></td><td>A bundle made to run in Node, not the browser.</td><td><code>vite build --ssr</code> &rarr; <code>dist-server/</code></td></tr>
+</table>
+
+<h2>The build in one glance</h2>
+<ol class="pipeline">
+  <li><code>tsc -b</code> <span class="out">type check</span></li>
+  <li><code>vite build</code> <span class="out">dist/ with empty root</span></li>
+  <li><code>vite build --ssr src/entry-server.tsx</code> <span class="out">dist-server/entry-server.js</span></li>
+  <li><code>node scripts/prerender.ts</code> <span class="out">inject render() into dist/index.html, delete dist-server</span></li>
+</ol>
+
+<h2>The startup rule</h2>
+<pre><code>if (root.hasChildNodes()) hydrateRoot(root, app)   // built site
+else createRoot(root).render(app)                  // dev server</code></pre>
+
+<footer class="lesson-foot">
+  <p>Sources: <a href="https://react.dev/reference/react-dom/client/hydrateRoot">hydrateRoot</a>, <a href="https://react.dev/reference/react-dom/server/renderToString">renderToString</a>, <a href="../docs/adr/0001-vite-react-prerendered-spa.md">ADR 0001</a>.</p>
+</footer>
+
+</main>
+</body>
+</html>
