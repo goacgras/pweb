@@ -87,7 +87,7 @@ export default function App() {
           {cv.monogram} / {cv.siteLabel}
         </span>
         <span>
-          {cv.location} · {cv.timezone} X
+          {cv.location} · {cv.timezone}
         </span>
       </div>
 
