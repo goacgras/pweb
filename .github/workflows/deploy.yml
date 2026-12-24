@@ -40,7 +40,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          aws-region: ${{ secrets.AWS_REGION }}
 
       # Hashed build assets never change under the same name: cache for a year.
       - name: Sync hashed assets
