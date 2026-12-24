@@ -1,0 +1,65 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Needed for OIDC (id-token) and to check out the repo (contents).
+permissions:
+  id-token: write
+  contents: read
+
+# Never run two deploys at once; let a running one finish.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # setup-node runs first so its Node keeps precedence on PATH.
+      # Node 24: scripts/prerender.ts runs as native TypeScript.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+          cache: true
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # Hashed build assets never change under the same name: cache for a year.
+      - name: Sync hashed assets
+        run: |
+          aws s3 sync dist/assets "s3://${{ secrets.S3_BUCKET }}/assets" \
+            --delete \
+            --cache-control "public,max-age=31536000,immutable"
+
+      # Everything else (index.html, favicon, CV PDF, photo) keeps its name,
+      # so make browsers revalidate it.
+      - name: Sync remaining files
+        run: |
+          aws s3 sync dist "s3://${{ secrets.S3_BUCKET }}" \
+            --delete \
+            --exclude "assets/*" \
+            --cache-control "no-cache"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ secrets.CF_DISTRIBUTION_ID }}" \
+            --paths "/*"
