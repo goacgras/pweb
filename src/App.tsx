@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Braces, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Braces, Menu, Server, X } from "lucide-react";
 import { useState } from "react";
 import { cv, type Expertise, type Heading, type RichText } from "@/content/cv";
 
@@ -14,6 +14,7 @@ const contactSection = cv.sections.find((s) => s.id === "contact")!;
 
 const expertiseIcons: Record<Expertise["mark"], React.ReactNode> = {
   cyan: <Braces />,
+  violet: <Server />,
   pink: "↗",
   lime: "✳",
 };

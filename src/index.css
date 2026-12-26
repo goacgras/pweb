@@ -139,12 +139,13 @@
 .expertise-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin: 58px 0 48px; }
 .expertise-heading h2 { font-size: clamp(48px, 7vw, 86px); }
 .expertise-heading p { color: #aaa9b2; line-height: 1.7; font-size: 14px; margin: 0 2% 5px 0; max-width: 320px; }
-.expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.expertise-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .expertise-card { min-height: 255px; padding: 25px 25px 23px; background: #1b1c24; border: 1px solid #30313a; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
 .expertise-card:hover { transform: translateY(-5px); border-color: #40f4e5aa; }
 .card-index { color: #777781; font: 10px var(--font-mono); text-transform: uppercase; }
 .card-mark { height: 51px; width: 51px; display: grid; place-items: center; font-size: 28px; margin: 24px 0 17px; }
 .mark-cyan { color: var(--accent); background: #40f4e51a; }
+.mark-violet { color: #a78bfa; background: #a78bfa1a; }
 .mark-pink { color: #ff5ca8; background: #ff5ca81a; }
 .mark-lime { color: var(--primary); background: #c6ff4d1a; }
 .expertise-card h3 { font-size: 19px; margin: 0 0 9px; letter-spacing: -.03em; }
