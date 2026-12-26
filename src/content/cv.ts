@@ -21,7 +21,7 @@ export type Expertise = {
   description: string
   tags: string[]
   /** Accent colour of the card's icon. */
-  mark: 'cyan' | 'pink' | 'lime'
+  mark: 'cyan' | 'violet' | 'pink' | 'lime'
 }
 
 export type Certification = {
@@ -63,7 +63,7 @@ const languages = ['Bahasa Indonesia', 'English', 'Turkish']
 export const cv = {
   name: 'Fachreza Ghifary',
   monogram: 'FZ',
-  title: 'Software Engineer',
+  title: 'Full-stack Software Engineer',
   city: 'Jakarta',
   location: 'Jakarta, Indonesia',
   timezone: 'UTC+7',
@@ -74,15 +74,15 @@ export const cv = {
   cvPdf: '/Resume-Fachreza-Ghifary.pdf',
   /** The CV PDF's opening paragraph: `about` rewritten without "I". */
   profile:
-    'Software engineer with more than 15 years of experience, working mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it. Currently an Analyst Programmer at Mitrais, leading a team of front-end developers.',
+    'Full-stack software engineer with more than 15 years of experience, working mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it. Currently an Analyst Programmer at Mitrais, leading a team of front-end developers.',
   languages,
   siteLabel: 'Personal website',
-  eyebrow: 'Software Engineer · Front-end lead',
+  eyebrow: 'Full-stack Software Engineer · Team lead',
   headline: { lead: 'Building', middle: 'for the', outline: 'web' },
   tagline:
-    'I build web applications in TypeScript and React, and I lead front-end teams.',
+    'I build full-stack web applications in TypeScript, React and Node.js, and I lead development teams.',
   heroIntro:
-    "I'm **Fachreza Ghifary**. I build web applications in TypeScript and React, and I lead front-end teams." satisfies RichText,
+    "I'm **Fachreza Ghifary**. I build full-stack web applications in TypeScript, React and Node.js, and I lead development teams." satisfies RichText,
   sections: [
     { id: 'about', label: 'About' },
     { id: 'expertise', label: 'Expertise' },
@@ -103,7 +103,7 @@ export const cv = {
   },
   heroArt: {
     label: 'Fig. 01',
-    labelAccent: 'Front end',
+    labelAccent: 'Full stack',
     terminalTitle: 'FZ_SYSTEMS.EXE',
     terminalLine: 'Make it work.',
     terminalAccent: 'Make it right.',
@@ -112,11 +112,11 @@ export const cv = {
   },
   aboutHeading: { lead: 'Building software', accent: 'with a team.' } satisfies Heading,
   about: [
-    "I'm a software engineer in Jakarta with more than 15 years of experience. I work mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it.",
+    "I'm a full-stack software engineer in Jakarta with more than 15 years of experience. I work mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it.",
     "I'm an Analyst Programmer at **Mitrais**, where I lead a team of front-end developers.",
   ] satisfies RichText[],
   expertiseHeading: { lead: 'What I', accent: 'work on.' } satisfies Heading,
-  expertiseBlurb: 'Front-end architecture, micro frontends and the teams that build them.',
+  expertiseBlurb: 'Front-end architecture, back-end services and the teams that build them.',
   expertise: [
     {
       name: 'Front-end architecture',
@@ -124,6 +124,13 @@ export const cv = {
         'I plan how large React and Next.js apps fit together and help choose the technology for re-engineering projects.',
       tags: ['React', 'Next.js', 'TypeScript'],
       mark: 'cyan',
+    },
+    {
+      name: 'Back-end and APIs',
+      description:
+        'I build APIs and services with Node.js and SQL databases, and have written VB.NET, SQL Server and SSRS code on Moxiworks.',
+      tags: ['Node.js', 'Nest.js', 'SQL'],
+      mark: 'violet',
     },
     {
       name: 'Micro frontends',
@@ -146,11 +153,11 @@ export const cv = {
   contactEyebrow: 'Working on something?',
   contactHeading: { lead: "Let's build", accent: 'something', tail: ' together.' } satisfies Heading,
   facts: [
-    { label: 'Role', value: 'Software Engineer' },
+    { label: 'Role', value: 'Full-stack Software Engineer' },
     { label: 'Based in', value: 'Jakarta, Indonesia' },
     {
       label: 'Focus',
-      value: 'Front-end engineering and team leadership, with full-stack experience in React and Node.js',
+      value: 'Full-stack web engineering and team leadership',
     },
     { label: 'Languages', value: languages.join(', ') },
   ],
@@ -165,6 +172,7 @@ export const cv = {
       location: 'Jakarta, Indonesia',
       highlights: [
         'Build and maintain web applications and services for several projects with React and Next.js, working in Agile/Scrum.',
+        'Built back-end features and reports with VB.NET, MS SQL Server and SSRS.',
         'Lead a team of front-end developers.',
         'Write unit tests with React Testing Library and Jest.',
         'Help design and select the technologies for a re-engineering project.',
@@ -253,6 +261,8 @@ export const cv = {
       items: [
         'Node.js and Nest.js',
         'MySQL and PostgreSQL',
+        'VB.NET',
+        'MS SQL Server and SSRS',
         'AWS',
         'Docker and Kubernetes',
         'GitHub Actions',
@@ -261,7 +271,7 @@ export const cv = {
     {
       category: 'Leadership',
       items: [
-        'Leading front-end teams',
+        'Leading development teams',
         'Agile/Scrum',
         'Architecture decisions',
         'Teamwork and communication',
