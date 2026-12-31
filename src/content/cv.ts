@@ -158,6 +158,8 @@ export const cv = {
   contactHeading: { lead: "Let's build", accent: 'something', tail: ' together.' } satisfies Heading,
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fachrezaghifary/' },
+    { label: 'GitHub', href: 'https://github.com/goacgras' },
+    { label: 'Website', href: 'https://fachrezaghifary.com' },
   ],
   experience: [
     {

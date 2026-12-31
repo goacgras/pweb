@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cv, type Project, type RichText } from "@/content/cv";
 
-const linkedin = cv.links[0];
+const [linkedin, github] = cv.links;
 const [firstName, lastName] = cv.name.split(" ");
 const [monogramFirst, monogramSecond] = cv.monogram;
 const countries = [...new Set(cv.projects.map((p) => p.country))];
@@ -373,6 +373,9 @@ export default function App() {
             <div className="actions">
               <ExternalLink className="button-primary" href={linkedin.href}>
                 {cv.ui.contactCta} <ArrowUpRight size={16} />
+              </ExternalLink>
+              <ExternalLink className="button-ghost" href={github.href}>
+                {github.label} <ArrowUpRight size={15} />
               </ExternalLink>
               <a className="button-ghost" href={`mailto:${cv.email}`}>
                 {cv.email}
