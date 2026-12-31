@@ -7,6 +7,7 @@ const [monogramFirst, monogramSecond] = cv.monogram;
 const pad = (n: number) => String(n).padStart(2, "0");
 /** 0 → "A", 1 → "B", … */
 const letterIndex = (i: number) => String.fromCharCode(65 + i);
+const chars = (text: string) => ({ "--chars": text.length }) as React.CSSProperties;
 
 const sectionNumber = Object.fromEntries(cv.sections.map((s, i) => [s.id, i + 1]));
 const navSections = cv.sections.filter((s) => s.id !== "contact");
@@ -163,9 +164,13 @@ export default function App() {
               <div className="terminal-content">
                 <Braces size={27} />
                 <p>
-                  {cv.heroArt.terminalLine}
+                  <span className="type-line" style={chars(cv.heroArt.terminalLine)}>
+                    {cv.heroArt.terminalLine}
+                  </span>
                   <br />
-                  <em>{cv.heroArt.terminalAccent}</em>
+                  <em className="type-line" style={chars(cv.heroArt.terminalAccent)}>
+                    {cv.heroArt.terminalAccent}
+                  </em>
                 </p>
                 <span className="cursor">_</span>
               </div>
