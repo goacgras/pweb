@@ -1,6 +1,6 @@
 ---
 name: ui-research
-description: Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into one recommendation with exact values for this project. Can deliver the result as a handoff prompt for another agent. Use when the user asks to research a component, pattern, flow, or interaction, asks "how do the best apps do this?", wants references, prior art, or inspiration before designing, or asks for UI research to hand off. Not for research unrelated to interfaces. For building several versions to compare use prototype; for naming an effect use animation-vocabulary.
+description: Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into one recommendation with exact values for this project. Can deliver the result as a handoff prompt for another agent. Use when the user asks to research a component, pattern, flow, or interaction, asks "how do the best apps do this?", wants references, prior art, or inspiration before designing, or asks for UI research to hand off. Not for research unrelated to interfaces. For building several versions to compare use emil-prototype; for naming an effect use animation-vocabulary.
 ---
 
 # Researching UI
@@ -88,7 +88,7 @@ Start with the answer. Someone who stops after the first paragraph should know w
 
 The rows above show the format. They are not findings to reuse.
 
-Link every source and show the screenshots that carry a point. Then name the next step: `/prototype` if it comes down to feel, or the skill that builds it.
+Link every source and show the screenshots that carry a point. Then name the next step: `/emil-prototype` if it comes down to feel, or the skill that builds it.
 
 ## Handoff
 
