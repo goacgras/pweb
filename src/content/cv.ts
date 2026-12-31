@@ -20,7 +20,7 @@ export type Expertise = {
   name: string
   description: string
   tags: string[]
-  /** Accent colour of the card's icon. */
+  /** Accent colour of the card. */
   mark: 'cyan' | 'violet' | 'pink' | 'lime'
 }
 
@@ -31,13 +31,13 @@ export type Certification = {
   verifyUrl: string
 }
 
-/** Section anchor id and its label in the nav and section kicker. Order sets the section numbers. */
+/** Section anchor id and its label in the nav. Order sets the nav order, so match the page. */
 export type Section = { id: string; label: string }
 
 /** Text that may contain **bold** spans. */
 export type RichText = string
 
-/** A display headline: `lead`, a line break, then `accent` in the highlight colour, then an optional `tail`. */
+/** A display headline: `lead`, then `accent` in the highlight colour, then an optional `tail`. */
 export type Heading = {
   lead: string
   accent: string
@@ -76,24 +76,27 @@ export const cv = {
   profile:
     'Full-stack software engineer with more than 15 years of experience, working mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it. Currently an Analyst Programmer at Mitrais, leading a team of front-end developers.',
   languages,
-  siteLabel: 'Personal website',
   eyebrow: 'Full-stack Software Engineer · Team lead',
-  headline: { lead: 'Building', middle: 'for the', outline: 'web' },
   tagline:
     'I build full-stack web applications in TypeScript, React and Node.js, and I lead development teams.',
-  heroIntro:
-    "I'm **Fachreza Ghifary**. I build full-stack web applications in TypeScript, React and Node.js, and I lead development teams." satisfies RichText,
+  photoAlt: 'Portrait of Fachreza Ghifary',
+  photoCaption: 'Front-end team lead at Mitrais',
+  yearsStat: { value: '15+', label: 'years writing software' },
+  countriesLabel: 'countries across projects',
+  terminal: { title: 'FZ_SYSTEMS.EXE', line: 'Make it work.', accent: 'Make it right.' },
   sections: [
     { id: 'about', label: 'About' },
     { id: 'expertise', label: 'Expertise' },
-    { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
+    { id: 'experience', label: 'Experience' },
     { id: 'contact', label: 'Contact' },
   ] satisfies Section[],
   ui: {
-    navContact: "Let's talk",
-    heroCta: 'See my experience',
-    scrollCue: 'Scroll down',
+    heroCta: 'See my projects',
+    module: 'module',
+    allProjects: 'All',
+    of: 'of',
+    projects: 'projects',
     education: 'Education',
     certifications: 'Certifications',
     showCredential: 'Show credential',
@@ -101,21 +104,11 @@ export const cv = {
     downloadCv: 'Download CV (PDF)',
     backToTop: 'Back to top ↑',
   },
-  heroArt: {
-    label: 'Fig. 01',
-    labelAccent: 'Full stack',
-    terminalTitle: 'FZ_SYSTEMS.EXE',
-    terminalLine: 'Make it work.',
-    terminalAccent: 'Make it right.',
-    caption: 'Writing software since 2010',
-    alt: 'Retro computer illustration',
-  },
-  aboutHeading: { lead: 'Building software', accent: 'with a team.' } satisfies Heading,
   about: [
     "I'm a full-stack software engineer in Jakarta with more than 15 years of experience. I work mostly in TypeScript and JavaScript: React and Next.js on the front end, Node.js with SQL and NoSQL databases behind it.",
     "I'm an Analyst Programmer at **Mitrais**, where I lead a team of front-end developers.",
   ] satisfies RichText[],
-  expertiseHeading: { lead: 'What I', accent: 'work on.' } satisfies Heading,
+  expertiseHeading: 'Four modules, one engineer.',
   expertiseBlurb: 'Front-end architecture, back-end services and the teams that build them.',
   expertise: [
     {
@@ -147,20 +140,22 @@ export const cv = {
       mark: 'lime',
     },
   ] satisfies Expertise[],
-  experienceHeading: { lead: "Where I've", accent: 'worked.' } satisfies Heading,
+  experienceHeading: 'Release history.',
+  experienceBlurb: 'Newest first. Open a row for the details.',
   skillsLabel: 'Skills',
-  projectsHeading: { lead: "Projects I've", accent: 'worked on.' } satisfies Heading,
+  projectsHeading: 'Filter by technology.',
+  /** Technologies offered as project filters. Each must appear in at least one project's stack. */
+  projectFilters: [
+    'React',
+    'TypeScript',
+    'Next.js',
+    'Module Federation',
+    'MS SQL Server',
+    'React Testing Library',
+    'Visual Basic',
+  ],
   contactEyebrow: 'Working on something?',
   contactHeading: { lead: "Let's build", accent: 'something', tail: ' together.' } satisfies Heading,
-  facts: [
-    { label: 'Role', value: 'Full-stack Software Engineer' },
-    { label: 'Based in', value: 'Jakarta, Indonesia' },
-    {
-      label: 'Focus',
-      value: 'Full-stack web engineering and team leadership',
-    },
-    { label: 'Languages', value: languages.join(', ') },
-  ],
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fachrezaghifary/' },
   ],
